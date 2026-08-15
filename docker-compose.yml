@@ -1,0 +1,25 @@
+services:
+  vision-inspection:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cubon/vision-inspection-safety:dev
+    container_name: vision-inspection
+    network_mode: "host"
+    privileged: true
+
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0.0}
+      - QT_X11_NO_MITSHM=1
+      - XDG_RUNTIME_DIR=/tmp/runtime-root
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
+      - ROS_DOMAIN_ID=2
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - .:/workspace/robotis_ws/src/vision_inspection_safety
+
+    stdin_open: true
+    tty: true
+    command: bash

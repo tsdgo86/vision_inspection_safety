@@ -10,6 +10,7 @@ authors = ["Robotics Team <dev@robotics-platform.ai>"]
 
 [tool.poetry.dependencies]
 python = "^3.11"
-robot-base = { path = "robotics-platform/robot_base", develop = true }
+cubon-robot-base = "*"
+cubon-shared-libs = "*"
 pydantic = "^2.0.0"
 dependency-injector = "^4.41.0"
